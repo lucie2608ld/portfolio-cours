@@ -1,13 +1,30 @@
-const main = document.querySelector("main");
-const listeLi = document.querySelectorAll("main li");
-const listeImage = document.querySelectorAll("img");
+// main.js - Séance 10 : interactivité (menu mobile et mode sombre)
+// Chargé avec l'attribut defer dans le <head> : le DOM est prêt à l'exécution.
 
-const image1 = listeImage[0];
+document.addEventListener('DOMContentLoaded', () => {
+    // Menu mobile : ouvrir / fermer
+    const menuBtn = document.getElementById('menu-btn');
+    const mainNav = document.getElementById('main-nav');
 
-main.addEventListener("click",function(){
-    for (let i = 0; i < listeLi.length; i++){
-        listeLi[i].computedStyleMap.backgroundColor = "green";
+    if (menuBtn && mainNav) {
+        menuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+        });
+    }
+
+    // Mode sombre / clair
+    const themeBtn = document.getElementById('theme-btn');
+
+    if (themeBtn) {
+        // On retient le choix de l'utilisateur
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
     }
 });
-
-image1.src = "";

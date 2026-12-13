@@ -34,6 +34,44 @@
             </p>
         </section>
     </main>
+ <h1>Formulaire de contact</h1>
+
+    <form action="#" method="post">
+
+        <!-- Champ texte : nom -->
+        <p>
+            <label for="nom">Nom :</label><br>
+            <input type="text" id="nom" name="nom" required>
+        </p>
+
+        <!-- Champ email : vérifie le format d'une adresse -->
+        <p>
+            <label for="email">Email :</label><br>
+            <input type="email" id="email" name="email" required>
+        </p>
+
+        <!-- Liste déroulante -->
+        <p>
+            <label for="sujet">Sujet :</label><br>
+            <select id="sujet" name="sujet">
+                <option value="stage">Stage</option>
+                <option value="emploi">Emploi</option>
+                <option value="autre">Autre</option>
+            </select>
+        </p>
+
+        <!-- Zone de texte multi-lignes -->
+        <p>
+            <label for="message">Message :</label><br>
+            <textarea id="message" name="message" rows="5" cols="40"></textarea>
+        </p>
+
+        <button type="submit">Envoyer</button>
+
+    </form>
+
+</body>
+</html>
 
     <footer class="bg-slate-900 text-slate-300 text-center text-sm py-6 px-8 mt-12">
         <p>&copy; 2026 Dufour Lucie - <a href="contact.html" class="underline hover:text-blue-400">Contact</a></p>
